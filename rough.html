@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hover Effect Card - Painting Website</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrape link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- animatin ka linnk -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- css -->
+    <link rel="stylesheet" href="./1.css">
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 50px 20px;
+
+        }
+
+        /* Card Container */
+        .card {
+            width: 270px;
+            height: 370px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        /* cart ka importantb kam */
+        /* Custom animations */
+        @keyframes cartBounce {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .cart-animate {
+            animation: cartBounce 0.5s ease-in-out;
+        }
+
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+
+        .max-h-0 {
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .max-h-screen {
+            max-height: 100vh;
+        }
+
+
+
+
+
+
+        /*  is sa upr na mat chona ap log plzzz*/
+
+
+
+
+
+        .card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            transform: translateY(0);
+        }
+
+        /* Image */
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .card:hover .card-image {
+            width: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Content */
+        .card-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(2, 69, 114, 0.95), rgba(13, 14, 14, 0.95));
+            color: white;
+            padding: 40px 30px;
+            transform: translateY(100%);
+            transition: transform 0.6s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .card:hover .card-content {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .card-content p {
+            font-size: 0.6rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+
+
+        /* Artistic Overlay on Image */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 1;
+            pointer-events: none;
+            /* <--- YEH MAIN CHANGE HAI */
+
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .card {
+                width: 300px;
+                height: 450px;
+            }
+
+            .card:hover .card-image,
+            .card.active .card-image {
+                width: 100%;
+                transform: translateX(0);
+            }
+
+            .card:hover .card-content,
+            .card.active .card-content {
+                width: 100%;
+                transform: translateX(0);
+                opacity: 1;
+                position: relative;
+                background: rgba(255, 107, 107, 0.9);
+            }
+
+            /* For mobile, content overlays on image */
+            .card-content {
+                width: 100%;
+                transform: translateY(100%);
+                transition: transform 0.6s ease;
+            }
+
+            .card:hover .card-content,
+            .card.active .card-content {
+                transform: translateY(0);
+            }
+        }
+
+        /* Multiple Cards Example (Optional Grid) */
+        .cards-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-con {
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+
+        }
+
+
+
+
+        .btn-con .btn {
+            font-size: 10px;
+            padding: 0px;
+            text-decoration: none;
+
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="d-flex justify-between items-center mb-12">
+        <h1 class="text-3xl font-bold text-gray-800">ShopEase</h1>
+        <div class="flex items-center gap-2 relative">
+            <button id="cart-toggle" class="p-2 rounded-full hover:bg-gray-100 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count"
+                    class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+
+
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto max-h-screen">
+        <div class="p-5">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Your Cart</h2>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be added here dynamically -->
+                <div class="text-center py-8" id="empty-cart-message">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <p class="mt-4 text-gray-500">Your cart is empty</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-4 mt-6">
+                <div class="flex justify-between text-lg font-semibold mb-6">
+                    <span>Total:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button id="checkout-btn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded font-medium transition-all"
+                    onclick="alert('if you buy something so you have to login/sign our website')">
+                    Proceed to Checkout/ buy
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    </div>
+
+
+    <section class="container d-flex justify-content-center align-items-center">
+        <button class="img-btn one " data-aos="zoom-in"><a href="#flowerPaintings" class="display-1">Flower</a></button>
+        <button class="img-btn two" data-aos="zoom-in"><a href="#naturepaintings" class="display-1">nature art</a></button>
+        <button class="img-btn three" data-aos="zoom-in"><a href="#landscapePaintings" class="display-1">landscape</a></button>
+        <button class="img-btn four" data-aos="zoom-in"><a href="#AbstractPaintings" class="display-1">Abstract Paintings</a></button>
+        <button class="img-btn five" data-aos="zoom-in"><a href="#religious" class="display-1">REligious</a></button>
+        <button class="img-btn six" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn seven" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn eight" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn nine" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn ten" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+
+    </section>
+
+
+
+
+    <!-- sara kam is sa nichay karna upr ka kooch mat chona ap log plzzzz -->
+
+
+
+    <section class=" d-flex align-items-start justify-content-center flex-column" id="product">
+     <!-- flower -->
+        <div class="container" id="flowerPaintings">
+            <h1 id="heading" data-aos="fade-right" data-aos-offset="100" data-aos-easing="ease-in-sine">
+                Flower Paintings
+            </h1>
+            <div class="variety">
+                <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                        color types
+                    </a>
+                    <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#acralic">- Acrylic
+
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#canvas">- Canvas
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#paper">- Paper
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#ohp">- OHP sheet
+                            </a></li>
+                        <li><a class="dropdown-item" href="#fabric">- Fabric
+
+                            </a></li>
+                    </ul>
+                </button>
+
+                <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                        role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                        varietes
+                    </a>
+                    <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="#acrylic">- Acrylic colour
+                            </a></li>
+                        <li><a class="dropdown-item" href="#ball-pen">- Ball point pen
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#charcol">- Charcoal
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#oil">- Oil colour
+
+                            </a></li>
+                        <li><a class="dropdown-item" href="#water-color">- Water colour
+                            </a></li>
+
+                        <li><a class="dropdown-item" href="#poster-color">- Poster colour
+                            </a></li>
+
+                        <li><a class="dropdown-item" href="#Enamel">- Enamel colour
+
+                            </a></li>
+                    </ul>
+                </button>
+
+                <button id="toggleBtn" class="btn btn-outline-light p-3 text-primary" data-aos="zoom-in">Show
+                    More</button>
+
+
+            </div>
+            <div class="container d-flex flex-column m-3 justify-content-center align-items-center">
+                <div class="row g-lg-4 g-3">
+                    <!-- Single Card Example 1 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card" onclick="toggleCard(this)" id="water-color">
+                            <img src="./painting cards/flower/09ebcf5210cf184cd424b846af29ac0f water color.jpg"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>Water color flower painting</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+
+                                <span class="text-xl font-bold text-indigo-600">₹64,999</span>
+
+                                <div class="btn-con">
+
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf " target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004"
+                                            data-product-name="Flower painting with water colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Card Example 2-->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card" onclick="toggleCard(this)" id="oil">
+                            <img src="./painting cards/flower/360_F_135490522_9GD4FaP2KSNq3hHWtQiW5rwbRzvRaaqZ oil paint.jpg"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>flower painting with oil paint</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button> <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="Flower painting with oil colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Card Example 3-->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card" onclick="toggleCard(this)" id="charcol">
+                            <img src="./painting cards/flower/463a3362641d27d0c9b838db1c37c3a8 charcol.jpg"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>Flower painting with charcol</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004"
+                                            data-product-name="Flower painting with charcol colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Single Card Example4 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card" onclick="toggleCard(this)" id="Acrylic">
+                            <img src="./painting cards/flower/62501c2021dd258e396c13847e5d1482 canvas.jpg"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting with acrylic colors </h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with canvas colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Single Card Example 5 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="acralic">
+                            <img src="./painting cards/flower/acralic.jpg" alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on acralic</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with acrylic colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 6 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="ball-pen">
+                            <img src="./painting cards/flower/images bol pen.jpg" alt="Painting Artwork"
+                                class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting with ball pen</h3>
+                                <p>This vibrant painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004"
+                                            data-product-name="3D painting with ball pen colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 7 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="fabric">
+                            <img src="./painting cards/flower/images fabric.jpg" alt="Painting Artwork"
+                                class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on fabric</h3>
+                                <p>This vibrant painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button> <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with fabric colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 8-->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="paper">
+                            <img src="./painting cards/flower/images paper.jpg" alt="Painting Artwork"
+                                class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on paper</h3>
+                                <p>This vibrant painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with paper colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 9 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="fabric">
+                            <img src="./painting cards/flower/imagesfabric.jpg" alt="Painting Artwork"
+                                class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on fabric</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with fabric colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Single Card Example 10 -->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="acralic">
+                            <img src="./painting cards/flower/istockphoto-1395307295-612x612 acralic.jpg"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on acralic</h3>
+                                <p>This vibrant painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with acrylic colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 11-->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="Enamel">
+                            <img src="./painting cards/flower/photo-1685012851980-8a3f02d24865 canvas.avif"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>3D painting on enamel</h3>
+                                <p>This vibrant painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="3D painting with convas colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Single Card Example 12-->
+                    <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                        <div class="card hidden" onclick="toggleCard(this)" id="oil">
+                            <img src="./painting cards/flower/premium_photo-1675813863340-b7e84c4a1fb0.avif"
+                                alt="Painting Artwork" class="card-image">
+
+                            <div class="card-content">
+                                <h3>Flower painting on oil paint</h3>
+                                <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                    using
+                                    warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                                <div class="btn-con">
+                                    <button class="btn btn-outline-light form-control nav-link">
+                                        <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                            View Details
+                                        </a>
+                                    </button>
+                                    <button class="btn btn-outline-light form-control">
+                                        <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                            data-product-id="acr004" data-product-name="Flower painting with oil colors"
+                                            data-product-price="52500">
+                                            Add to cart
+                                        </a>
+                                    </button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Single Card Example 13 -->
+                    <!-- <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas">
+                        <img src="./painting cards/flower/premium_photo-1706896001583-08b5ba33e3be canvas.avif"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Flower painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Flower painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                    <!-- Single Card Example 14 -->
+                    <!-- <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas">
+                        <img src="./painting cards/flower/prod-20220701-0929504824822615284821592-jpg-500x500 canvas.webp"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>flower painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Flower painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                    <!-- Single Card Example 15-->
+                    <!-- <div class="col-12 col-md-6 col-lg-3" data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ohp">
+                        <img src="./painting cards/flower/RS11ohp.webp" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3> Fllower painting on OHP sheet</h3>
+                            <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Flower painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                    <!-- Single Card Example 16-->
+                    <!-- <div class="col-12 col-md-6 col-lg-3" id="poster-color" data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)">
+                        <img src="./painting cards/flower/1ca9de66c93542b399528ad2346e26a0o poster color.jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Sunset Landscape</h3>
+                            <p>This vibrant oil painting captures the essence of a serene sunset over the mountains,
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="./painting cards/flower/flower word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Flower painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                </div>
+            </div>
+
+        </div>
+        <!-- 3D Art -->
+       
+        <!-- landscape -->
+    <section class=" d-flex align-items-center justify-content-center flex-column" id="landscapePaintings">
+        <h1 id="heading" data-aos="fade-right"
+     data-aos-offset="100"
+     data-aos-easing="ease-in-sine" >
+            landscape Paintings
+        </h1>
+        <div class="variety">
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    color types
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acralic-landscape">- Acrylic
+
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#canvas-landscape">- Canvas
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#paper-landscape">- Paper
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ohp-landscape">- OHP sheet
+                        </a></li>
+                    <li><a class="dropdown-item" href="#fabric-landscape">- Fabric
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    varietes
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acrylic-landscape">- Acrylic colour
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ball-pen-landscape">- Ball point pen
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#charcol-landscape">- Charcoal
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#oil-landscape">- Oil colour
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#water-color-landscape">- Water colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#poster-color-landscape">- Poster colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#Enamel-landscape">- Enamel colour
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button id="toggleBtn" class="btn btn-outline-light p-3 text-primary"  data-aos="zoom-in">Show More</button>
+
+
+        </div>
+        <div class="container d-flex flex-column m-3 justify-content-center align-items-center">
+            <div class="row g-lg-4 g-3">
+                <!-- Single Card Example 1 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="water-color-landscape">
+                        <img src="/LANDSCAPE/download (2).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Water color landscape painting</h3>
+                            <p>This vibrant oil painting captures the way of beauty being represented under 
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+
+                            <span class="text-xl font-bold text-indigo-600">₹64,999</span>
+
+                            <div class="btn-con">
+
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf " target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 2-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="oil-landscape">
+                        <img src="/LANDSCAPE/download (3).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting with oil paint</h3>
+                            <p>This vibrant oil painting captures the cartoonish image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 3-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="charcol-landscape">
+                        <img src="/LANDSCAPE/download (4).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting with charcol</h3>
+                            <p>This vibrant oil painting captures the work on fabric
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Single Card Example4 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="Acrylic-landscape">
+                        <img src="/LANDSCAPE/download (7).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting with acrylic colors </h3>
+                            <p>This vibrant oil painting captures the art of style
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Single Card Example 6 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ball-pen-landscape">
+                        <img src="/LANDSCAPE/images (1).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting with ball pen</h3>
+                            <p>This vibrant oil painting captures the sides of image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 7 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="fabric-landscape">
+                        <img src="/LANDSCAPE/images (1).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on fabric</h3>
+                            <p>This vibrant oil painting captures the grey beauty
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 8-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="paper-landscape">
+                        <img src="/LANDSCAPE/images (12).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on paper</h3>
+                            <p>This vibrant oil painting captures the eye surprised side
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Single Card Example 10 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="acralic-landscape">
+                        <img src="/LANDSCAPE/images (13).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on acralic</h3>
+                            <p>This vibrant oil painting captures the essence of action
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 11-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="Enamel-landscape">
+                        <img src="/LANDSCAPE/images (14).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on enamel</h3>
+                            <p>This vibrant oil painting captures the essence of play
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 13 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas-landscape">
+                        <img src="/LANDSCAPE/images (4).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of highlights
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+               <!-- Single Card Example 15-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ohp-landscape">
+                        <img src="/LANDSCAPE/images (9).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>landscape painting on OHP sheet</h3>
+                            <p>This vibrant oil painting captures the essence of her beauty expressed
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Card Example 16-->
+                <div class="col-12 col-md-6 col-lg-3" id="poster-color-landscape"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)">
+                        <img src="/LANDSCAPE/images.jpg"
+                            alt="Painting Artwork" class="card-image">                        <div class="card-content">
+                            <h3> landscape Painting</h3>
+                            <p>This vibrant oil painting captures the essence of realistic art
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/LANDSCAPE/landscape word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="landscape painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        </div>
+    </section>
+        <!-- abstract -->
+         
+    <section class=" d-flex align-items-center justify-content-center flex-column" id="AbstractPaintings">
+        <h1 id="heading" data-aos="fade-right"
+     data-aos-offset="100"
+     data-aos-easing="ease-in-sine" >
+            Abstract Paintings
+        </h1>
+        <div class="variety">
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    color types
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acralic-abstract">- Acrylic
+
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#canvas-abstract">- Canvas
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#paper-abstract">- Paper
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ohp-abstract">- OHP sheet
+                        </a></li>
+                    <li><a class="dropdown-item" href="#fabric-abstract">- Fabric
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    varietes
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acrylic-abstract">- Acrylic colour
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ball-pen-abstract">- Ball point pen
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#charcol-abstract">- Charcoal
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#oil-abstract">- Oil colour
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#water-color-abstract">- Water colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#poster-color-abstract">- Poster colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#Enamel-abstract">- Enamel colour
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button id="toggleBtn" class="btn btn-outline-light p-3 text-primary"  data-aos="zoom-in">Show More</button>
+
+
+        </div>
+        <div class="container d-flex flex-column m-3 justify-content-center align-items-center">
+            <div class="row g-lg-4 g-3">
+                <!-- Single Card Example 1 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="water-color-abstract">
+                        <img src="/ABSTRACT/download (1).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Water color Abstract painting</h3>
+                            <p>This vibrant oil painting captures the way of beauty being represented 
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+
+                            <span class="text-xl font-bold text-indigo-600">₹64,999</span>
+
+                            <div class="btn-con">
+
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf " target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 2-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="oil-abstract">
+                        <img src="/ABSTRACT/download (2).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting with oil paint</h3>
+                            <p>This vibrant oil painting captures the cartoonish image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 3-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="charcol-abstract">
+                        <img src="/ABSTRACT/download (3).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting with charcol</h3>
+                            <p>This vibrant oil painting captures the work on fabric
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Single Card Example4 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="Acrylic-abstract">
+                        <img src="/ABSTRACT/download (4).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting with acrylic colors </h3>
+                            <p>This vibrant oil painting captures the art of style
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Single Card Example 5 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="acralic-abstract">
+                        <img src="/ABSTRACT/download (5).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on acralic</h3>
+                            <p>This vibrant oil painting captures the thickness of character
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 6 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ball-pen-abstract">
+                        <img src="./ABSTRACT/download (6).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting with ball pen</h3>
+                            <p>This vibrant oil painting captures the sides of image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 7 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="fabric-abstract">
+                        <img src="/ABSTRACT/images (7).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on fabric</h3>
+                            <p>This vibrant oil painting captures the grey beauty
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 8-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="paper-abstract">
+                        <img src="/ABSTRACT/images (8).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on paper</h3>
+                            <p>This vibrant oil painting captures the eye surprised side
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <!-- Single Card Example 11-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="Enamel-abstract">
+                        <img src="/ABSTRACT/images (4).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on enamel</h3>
+                            <p>This vibrant oil painting captures the essence of play
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Single Card Example 13 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas-abstract">
+                        <img src="/ABSTRACT/images (7).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of highlights
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Single Card Example 15-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ohp-abstract">
+                        <img src="/ABSTRACT/images (8).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Abstract painting on OHP sheet</h3>
+                            <p>This vibrant oil painting captures the essence of her beauty expressed
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Card Example 16-->
+                <div class="col-12 col-md-6 col-lg-3" id="poster-color-abstract"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)">
+                        <img src="/ABSTRACT/images (2).jpg"
+                            alt="Painting Artwork" class="card-image">                        <div class="card-content">
+                            <h3> Abstract Painting</h3>
+                            <p>This vibrant oil painting captures the essence of realistic art
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/ABSTRACT/abstract word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Abstract painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        </div>
+    </section>
+         <!-- nature  -->
+              <section class=" d-flex align-items-center justify-content-center flex-column" id="naturepaintings">
+        <h1 id="heading" data-aos="fade-right"
+     data-aos-offset="100"
+     data-aos-easing="ease-in-sine" >
+            Nature Paintings
+        </h1>
+        <div class="variety">
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    color types
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acralic-nature">- Acrylic
+
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#canvas-nature">- Canvas
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#paper-nature">- Paper
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ohp-nature">- OHP sheet
+                        </a></li>
+                    <li><a class="dropdown-item" href="#fabric-nature">- Fabric
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    varietes
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acrylic-nature">- Acrylic colour
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ball-pen-nature">- Ball point pen
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#charcol-nature">- Charcoal
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#oil-nature">- Oil colour
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#water-color-nature">- Water colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#poster-color-nature">- Poster colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#Enamel-nature">- Enamel colour
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button id="toggleBtn" class="btn btn-outline-light p-3 text-primary"  data-aos="zoom-in">Show More</button>
+
+
+        </div>
+        <div class="container d-flex flex-column m-3 justify-content-center align-items-center">
+            <div class="row g-lg-4 g-3">
+                <!-- Single Card Example 1 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="water-color-nature">
+                        <img src="/NATURE/70780b30-b426-477b-a2a1-e715c241c982_570.jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Water color Nature painting</h3>
+                            <p>This vibrant oil painting captures the way of beauty being represented under water
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+
+                            <span class="text-xl font-bold text-indigo-600">₹64,999</span>
+
+                            <div class="btn-con">
+
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf " target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 2-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="oil-nature">
+                        <img src="/NATURE/download (1).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting with oil paint</h3>
+                            <p>This vibrant oil painting captures the cartoonish image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 3-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="charcol-nature">
+                        <img src="/NATURE/download (2).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting with charcol</h3>
+                            <p>This vibrant oil painting captures the work on fabric
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Single Card Example4 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="Acrylic-nature">
+                        <img src="/NATURE/download (4).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting with acrylic colors </h3>
+                            <p>This vibrant oil painting captures the art of style
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- Single Card Example 6 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ball-pen-nature">
+                        <img src="/NATURE/download.jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting with ball pen</h3>
+                            <p>This vibrant oil painting captures the sides of image
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 7 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="fabric-nature">
+                        <img src="/NATURE/images (1).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on fabric</h3>
+                            <p>This vibrant oil painting captures the grey beauty
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 8-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="paper-nature">
+                        <img src="/NATURE/images (10).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on paper</h3>
+                            <p>This vibrant oil painting captures the eye surprised side
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Card Example 11-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="Enamel-nature">
+                        <img src="/NATURE/images (2).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on enamel</h3>
+                            <p>This vibrant oil painting captures the essence of play
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 12-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="oil-nature">
+                        <img src="/NATURE/images (5).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on oil paint</h3>
+                            <p>This vibrant oil painting captures the essence of a fine sketch
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 13 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas-nature">
+                        <img src="/NATURE/images (6).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of highlights
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Single Card Example 15-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ohp-nature">
+                        <img src="/NATURE/images (9).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Nature painting on OHP sheet</h3>
+                            <p>This vibrant oil painting captures the essence of her beauty expressed
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Card Example 16-->
+                <div class="col-12 col-md-6 col-lg-3" id="poster-color-nature"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)">
+                        <img src="/NATURE/images.jpg"
+                            alt="Painting Artwork" class="card-image">                        <div class="card-content">
+                            <h3> Nature Painting</h3>
+                            <p>This vibrant oil painting captures the essence of realistic art
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/NATURE/nature word doc 1.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Nature painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        </div>
+    </section>
+
+          <!-- figure -->
+           
+           <!-- religious -->
+            
+    <section class=" d-flex align-items-center justify-content-center flex-column" id="religious">
+        <h1 id="heading" data-aos="fade-right"
+     data-aos-offset="100"
+     data-aos-easing="ease-in-sine" >
+            Religious Paintings
+        </h1>
+        <div class="variety">
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    color types
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acralic-religious">- Acrylic
+
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#canvas-religious">- Canvas
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#paper-religious">- Paper
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ohp-religious">- OHP sheet
+                        </a></li>
+                    <li><a class="dropdown-item" href="#fabric-religious">- Fabric
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button class="btn btn-outline-light"><a class="nav-link dropdown-toggle" href="#" id="navbarDropdown"
+                    role="button" data-bs-toggle="dropdown" aria-expanded="false" data-aos="zoom-in">
+                    varietes
+                </a>
+                <ul class="dropdown-menu " aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#acrylic-religious">- Acrylic colour
+                        </a></li>
+                    <li><a class="dropdown-item" href="#ball-pen-religious">- Ball point pen
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#charcol-religious">- Charcoal
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#oil-religious">- Oil colour
+
+                        </a></li>
+                    <li><a class="dropdown-item" href="#water-color-religious">- Water colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#poster-color-religious">- Poster colour
+                        </a></li>
+
+                    <li><a class="dropdown-item" href="#Enamel-religious">- Enamel colour
+
+                        </a></li>
+                </ul>
+            </button>
+
+            <button id="toggleBtn" class="btn btn-outline-light p-3 text-primary"  data-aos="zoom-in">Show More</button>
+
+
+        </div>
+        <div class="container d-flex flex-column m-3 justify-content-center align-items-center">
+            <div class="row g-lg-4 g-3">
+                <!-- Single Card Example 1 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="water-color-religious">
+                        <img src="/RELIGIOUS/download (1).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Water color Animated  painting</h3>
+                            <p>This vibrant oil painting captures the religious moment,
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+
+                            <span class="text-xl font-bold text-indigo-600">₹64,999</span>
+
+                            <div class="btn-con">
+
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="./RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 2-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="oil-religious">
+                        <img src="/RELIGIOUS/download (10).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting with oil paint</h3>
+                            <p>This vibrant oil painting captures the religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 3-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="charcol-religious">
+                        <img src="/RELIGIOUS/download (11).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting with charcol</h3>
+                            <p>This vibrant oil painting captures the religious moment
+                                using
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/download (12).jpg" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <!-- Single Card Example4 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card" onclick="toggleCard(this)" id="Acrylic-religious">
+                        <img src="/RELIGIOUS/download (13).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3> Animated painting with acrylic colors </h3>
+                            <p>This vibrant oil painting captures the essence of religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <!-- Single Card Example 5 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="acralic-religious">
+                        <img src="/RELIGIOUS/download (14).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on acralic</h3>
+                            <p>This vibrant oil painting captures the essence of a religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 6 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ball-pen-religious">
+                        <img src="/RELIGIOUS/download (6).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting with ball pen</h3>
+                            <p>This vibrant oil painting captures the essence of religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 7 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="fabric-religious">
+                        <img src="/RELIGIOUS/download (9).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on fabric</h3>
+                            <p>This vibrant oil painting captures the essence of religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button> <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 8-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="paper-religious">
+                        <img src="/RELIGIOUS/download (8).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on paper</h3>
+                            <p>This vibrant oil painting captures the essence religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Single Card Example 10 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="acralic-religious">
+                        <img src="/RELIGIOUS/images (10).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on acralic</h3>
+                            <p>This vibrant oil painting captures the essence of religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 11-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="Enamel-religious">
+                        <img src="/RELIGIOUS/images (11).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on enamel</h3>
+                            <p>This vibrant oil painting captures the essence ofreligious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Single Card Example 13 -->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="canvas-religious">
+                        <img src="/RELIGIOUS/images (11).jpg"
+                            alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3>Animated painting on canvas</h3>
+                            <p>This vibrant oil painting captures the essence of a religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Single Card Example 15-->
+                <div class="col-12 col-md-6 col-lg-3"  data-aos="zoom-in">
+                    <div class="card hidden" onclick="toggleCard(this)" id="ohp-religious">
+                        <img src="/RELIGIOUS/images (13).jpg" alt="Painting Artwork" class="card-image">
+
+                        <div class="card-content">
+                            <h3> Animated painting on OHP sheet</h3>
+                            <p>This vibrant oil painting captures the essence of a religious moment
+                                warm colors and intricate brush strokes to evoke emotion and tranquility.</p>
+                            <div class="btn-con">
+                                <button class="btn btn-outline-light form-control nav-link">
+                                    <a href="/RELIGIOUS/religious word doc.pdf" target="_blank" download>
+                                        View Details
+                                    </a>
+                                </button>
+                                <button class="btn btn-outline-light form-control">
+                                    <a href="#" class='nav-link add-to-cart rounded transition-all '
+                                        data-product-id="acr004" data-product-name="Animated painting with acrylic colors"
+                                        data-product-price="52500">
+                                        Add to cart
+                                    </a>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+            </div>
+        </div>
+
+        </div>
+    </section>
+            <!-- historical -->
+             
+             <!-- animals -->
+              
+              <!-- animated -->
+              
+    </section>
+
+
+
+
+
+    <script>
+        // --- Shopping Cart Logic ---
+        let cart = [];
+
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartToggleBtn = document.getElementById('cart-toggle');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCountSpan = document.getElementById('cart-count');
+        const cartTotalSpan = document.getElementById('cart-total');
+
+        /**
+         * Renders the items currently in the cart to the sidebar.
+         */
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItemsContainer.classList.remove('cart-has-items');
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-8" id="empty-cart-message">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <p class="mt-4 text-gray-500">Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItemsContainer.classList.add('cart-has-items');
+                cart.forEach(item => {
+                    const cartItemHTML = `
+                        <div class="flex items-center border-b pb-4">
+                            <div class="flex-grow">
+                                <p class="font-semibold text-gray-800">${item.name}</p>
+                                <p class="text-sm text-gray-500">Price: ₹${(item.price * item.quantity).toLocaleString('en-IN')}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-lg font-medium">x${item.quantity}</span>
+                                <button class="text-red-500 hover:text-red-700 remove-from-cart" data-id="${item.id}">
+                                    <i class="fas fa-trash-alt text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.insertAdjacentHTML('beforeend', cartItemHTML);
+                });
+            }
+
+            // Update total and count
+            updateCartSummary();
+        }
+
+        /**
+         * Updates the total price and item count in the cart summary.
+         */
+        function updateCartSummary() {
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            cartCountSpan.textContent = totalItems;
+            cartTotalSpan.textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            // Animate cart icon when count changes
+            if (totalItems > 0 && totalItems > parseInt(cartToggleBtn.dataset.prevCount || 0)) {
+                cartToggleBtn.classList.add('cart-animate');
+                setTimeout(() => {
+                    cartToggleBtn.classList.remove('cart-animate');
+                }, 500);
+            }
+            cartToggleBtn.dataset.prevCount = totalItems;
+        }
+
+        /**
+         * Adds a product to the cart or increments its quantity.
+         * @param {string} id - Product ID.
+         * @param {string} name - Product Name.
+         * @param {number} price - Product Price.
+         */
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+
+            renderCart();
+            openCart();
+        }
+
+        /**
+         * Removes a product from the cart completely.
+         * @param {string} id - Product ID to remove.
+         */
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            renderCart();
+        }
+
+        /**
+         * Event listener for all "Add to cart" buttons.
+         */
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function (e) {
+                e.preventDefault(); // Stop the default link action (#)
+
+                // Get product details from the data attributes
+                const id = this.dataset.productId;
+                const name = this.dataset.productName;
+                const price = parseFloat(this.dataset.productPrice); // Convert string to number
+
+                if (id && name && !isNaN(price)) {
+                    addToCart(id, name, price);
+                } else {
+                    console.error('Missing product data for cart addition.');
+                }
+            });
+        });
+
+        // Event listener delegation for dynamically added remove buttons
+        cartItemsContainer.addEventListener('click', function (e) {
+            if (e.target.closest('.remove-from-cart')) {
+                const id = e.target.closest('.remove-from-cart').dataset.id;
+                if (id) {
+                    removeFromCart(id);
+                }
+            }
+        });
+
+        // --- Sidebar Toggle Logic ---
+
+        function openCart() {
+            cartSidebar.classList.remove('translate-x-full');
+            cartOverlay.classList.remove('hidden');
+        }
+
+        function closeCart() {
+            cartSidebar.classList.add('translate-x-full');
+            cartOverlay.classList.add('hidden');
+        }
+
+        // Toggle button listener
+        cartToggleBtn.addEventListener('click', openCart);
+
+        // Close button listener
+        closeCartBtn.addEventListener('click', closeCart);
+
+        // Overlay close listener
+        cartOverlay.addEventListener('click', closeCart);
+
+        // --- Other Scripts ---
+
+        // Mobile/Touch Support: Toggle on click
+        function toggleCard(card) {
+            if (window.innerWidth <= 768) {
+                // Close other active cards first
+                document.querySelectorAll('.card.active').forEach(c => {
+                    if (c !== card) {
+                        c.classList.remove('active');
+                    }
+                });
+                card.classList.toggle('active');
+            }
+        }
+
+        // Close on outside click (for mobile)
+        document.addEventListener('click', function (e) {
+            if (window.innerWidth <= 768 && !e.target.closest('.card')) {
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            }
+        });
+
+
+
+        // card ka kam (Show More/Show Less)
+        const toggleButton = document.getElementById("toggleBtn");
+
+        // To make this work, you need to add the 'hidden' class to any cards you want to initially hide. 
+        // For example, if you add two more cards, you would add the class to the third and fourth one.
+        // Since you only have four cards, none are hidden initially. I'll leave the logic here in case you add more.
+
+        // NOTE: Since you only have 4 cards, none are marked as .hidden in the HTML. 
+        // The toggle will work if you add more cards and give them the 'hidden' class.
+        const allCards = document.querySelectorAll(".col-lg-3 .card");
+
+        // Initialize logic to potentially hide some cards if there were more than 4
+        // For demonstration, let's assume we want to show only the first 4 and hide the rest
+        // document.querySelectorAll('.col-12:nth-child(n+5)').forEach(el => el.classList.add('hidden'));
+
+        toggleButton.addEventListener("click", () => {
+            // Find all direct parent columns of cards that are currently hidden
+            const hiddenCols = document.querySelectorAll(".row > .col-12.hidden");
+
+            if (hiddenCols.length > 0) {
+                // Show all hidden cards' containers
+                hiddenCols.forEach(col => {
+                    col.classList.remove("hidden");
+                });
+                toggleButton.textContent = "Show Less";
+            } else {
+                // If the button is "Show Less", hide all cards starting from the 5th one
+                // You'll need to update your HTML with more than 4 cards for this to work properly.
+                // Since there are only 4, this won't do anything currently.
+                // For a proper implementation, you would need to add the 'hidden' class to the card's parent column.
+            }
+        });
+
+        // Initial call to set up the cart summary
+        updateCartSummary();
+
+
+        //is sa nichay ka mat chon aap log plzzzz
+    </script>
+
+
+
+
+    <script>
+        // Mobile/Touch Support: Toggle on click
+        function toggleCard(card) {
+            if (window.innerWidth <= 768) {
+                card.classList.toggle('active');
+            }
+        }
+
+        // Close on outside click (for mobile)
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.card')) {
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            }
+        });
+
+
+
+        // card ka kam
+        const button = document.getElementById("toggleBtn");
+        const hiddenCards = document.querySelectorAll(".card.hidden");
+
+        button.addEventListener("click", () => {
+            hiddenCards.forEach(card => {
+                card.classList.toggle("hidden");
+            });
+
+            // Button text change
+            if (button.textContent === "Show More") {
+                button.textContent = "Show Less";
+            } else {
+                button.textContent = "Show More";
+            }
+        });
+
+
+
+
+    </script>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>

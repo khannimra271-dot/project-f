@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamawaer-painting</title>
+    <link rel="stylesheet" href="1.css">
+    <!-- js -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- bootstrape link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- animatin ka linnk -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- mmmmmmmmm -->
+
+    <!-- icons link -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" /> -->
+
+
+
+    <!-- animation ka cdn -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+
+
+</head>
+
+<body>
+    <!-- Floating decorative elements will be added by JS -->
+
+    <!-- navber -->
+    <header class="head  bg-white">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container d-flex align-items-center justify-content-around">
+                <div class="d-flex flex-row">
+                    <div class="logo img-fluid"><img src="./main images/main logo.png" alt=""></div>
+                    <a class="navbar-brand fw-bolder " id="logo" href="#">Dreamawaer
+                        <span style="color: rgb(47, 3, 241);">Painting </span></a>
+
+
+                    <button class="navbar-toggler border lg:hidden" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation" id="menu-button">
+                        <!-- <span class="navbar-toggler-icon"></span> -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M4 6h16M4 12h16M4 18h16">
+                            </path>
+                        </svg>
+
+                    </button>
+                </div>
+
+
+                <div id="nav-menu" class="hidden w-full lg:flex lg:items-center lg:w-auto">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link " aria-current="page" href="#">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#gallery">Gallery</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Painting Catagories
+                            </a>
+                            <ul class="dropdown-menu  bg-white" aria-labelledby="navbarDropdown">
+                                <li><a class="dropdown-item" href="#AbstractPaintings">Abstract paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#">Landscape paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#flowerPaintings">Flower paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#">Nature paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#">Figurative paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#">Religious Paintings
+                                    </a></li>
+                                <li><a class="dropdown-item" href="#">historical paintings</a></li>
+                                <li><a class="dropdown-item" href="#">Animals Paintings</a></li>
+                                <li><a class="dropdown-item" href="#3DPaintings">3D Paintings</a></li>
+                                <li><a class="dropdown-item" href="#famousPaintings">Famous Paintings</a></li>
+                                <li><a class="dropdown-item" href="#animatedCartoon">animated characters Paintings</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    Painting variety
+                  </a>
+                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" href="#">Acrylic Art</a></li>
+                    <li><a class="dropdown-item" href="#">canvas Art</a></li>
+                    <li><a class="dropdown-item" href="#">Paper Art</a></li>
+                    <li><a class="dropdown-item" href="#">OHP sheets</a></li>
+                    <li><a class="dropdown-item" href="#">Fabric Art</a></li>
+                    <li><a class="dropdown-item" href="#">others variety</a></li>
+                  </ul>
+                </li> -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+
+
+                    </ul>
+                    <form class="d-flex">
+                        <div class="flex items-center gap-2 relative">
+                            <button id="cart-toggle" class="p-2 rounded-full hover:bg-gray-100 transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                                <span id="cart-count"
+                                    class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                            </button>
+                        </div>
+
+
+                        <button id="openModalBtn" class="btn trigger-btn" type="submit" style="font-size:20px;">👩‍🦳
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+
+
+    <!-- add to cart ka kam ha yaha  -->
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar"
+        class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white shadow-lg transform translate-x-full transition-transform duration-300 ease-in-out z-50 overflow-y-auto max-h-screen">
+        <div class="p-5">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-bold text-gray-800">Your Cart</h2>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="cart-items" class="space-y-4">
+                <!-- Cart items will be added here dynamically -->
+                <div class="text-center py-8" id="empty-cart-message">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto text-gray-400" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <p class="mt-4 text-gray-500">Your cart is empty</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-4 mt-6">
+                <div class="flex justify-between text-lg font-semibold mb-6">
+                    <span>Total:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button id="checkout-btn"
+                    class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded font-medium transition-all"
+                    onclick="alert('if you buy something so you have to login/sign our website')"
+                    onclick="startAnimation()">
+                    Proceed to Checkout/ buy
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    </div>
+
+
+
+
+    <!-- Cart Sidebar -->
+
+
+
+
+    <!-- sara kam is sa nichay karna upr ka kooch mat chona ap log plzzzz -->
+
+
+
+    <!-- home secttion 1 -->
+    <section id="hero">
+
+        <video autoplay muted loop playsinline class="background-video">
+            <source src="/main images/67358-521707474_tiny.mp4" type="video/mp4">
+        </video>
+
+        <div
+            class="home-text d-flex flex-column justify-content-center align-items-center content col-12 col-md-12 col-lg-6 mb-lg-5 pb-5">
+            <h1 class="display-1 fw-bold" id="heading">"Bring Colors to Life with Timeless Paintings"
+            </h1>
+            <p class="lead text-black fw-semibold " id="home-para">Welcome to <b
+                    class="text-danger text-capitalize ">Dreamawaer-painting</b>, a creative space where art meets
+                passion.
+                Our collection of paintings reflects emotions, nature, culture, and imagination — designed to
+                inspire your
+                soul and beautify your spaces.</p>
+            <div class="d-flex gap-3 home-btn">
+                <button class="btn btn-dark "><a href="#artist">About Artist</a></button>
+                <button class="btn btn-light"><a href="#contact" class="text-dark text-decoration-none">Contact us
+                    </a></button>
+            </div>
+
+        </div>
+        <!-- <div class="home-pic d-flex flex-column justify-content-end  p-lg-5">
+            <img src="./home-img.png" class="img-fluid" alt="">
+
+        </div> -->
+    </section>
+
+
+    <!-- ya sa gallery section shoro hoga  -->
+
+    <section class="gallery-section">
+
+        <section class="gallery py-5" id="gallery">
+            <h1 class="text-capitalize text-center fw-bolder" id="heading">Gallery</h1>
+            <h3 class="text-capitalize text-center fw-bolder">Every stroke tells a story, every color holds an
+                emotion
+            </h3>
+            <div class="slider">
+                <div class="img-slider container  d-flex flex-lg-row justify-content-center align-items-center"
+                    id="gallery-slider">
+                    <div class="item" data-index="0"> <img src="/gallery/1gallery.jpg" alt="pic1"></div>
+                    <div class="item" data-index="1"><img src="/gallery/2gallery.jpg" alt="pic2"></div>
+                    <div class="item" data-index="2"> <img src="/gallery/3gallery.jpg" alt="pic3"></div>
+                    <div class="item" data-index="3"><img src="/gallery/4gallery.jpg" alt="pic4"></div>
+                    <div class="item" data-index="4"><img src="/gallery/5gallerey.jpg" alt="pic5"></div>
+
+
+                </div>
+
+            </div>
+        </section>
+    </section>
+
+
+    <!-- gellery -->
+    <section class="container text-center" id="famousPaintings">
+        <h2 class="m-2 text-capitalize text-center " id="heading">Famous collections</h2>
+
+
+        <!-- ya top paintings -->
+
+        <div class="painting-slider" id="top-painting">
+            <div class="gray">
+                <div class="graylogo"><img src="./slider famous painting/1gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/2gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/3gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/5gallerey.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/4gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/6gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/7gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/8.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/9gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/10gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/11gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/12gallery.jpg" alt=""></div>
+            </div>
+
+            <div class="gray">
+                <div class="graylogo"><img src="./slider famous painting/13gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/14gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/15gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/16gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/17gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/18gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/19gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/20gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/21gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/22gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/23gallery.jpg" alt=""></div>
+                <div class="graylogo"><img src="./slider famous painting/24gallery.jpg" alt=""></div>
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- categories -->
+    <section class="container d-flex justify-content-center align-items-center">
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+        <button class="img-btn" data-aos="zoom-in"><a href="#3DPaintings" class="display-1">3D art</a></button>
+
+    </section>
+
+    <!-- card section -->
+
+    <!-- artist -->
+    <section id="artist" class="container">
+        <h2 class="m-2 text-capitalize  " id="heading">Famous artist</h2>
+        <div class="container py-5 ps-5">
+            <div class="row collection d-flex justify-content-center align-items-center flex-wrap">
+                <!-- Repeat for each card -->
+                <div class="col-12 col-md-4 col-lg-3">
+                    <div class="card-toggle">
+                        <img src="./painters/img/Edward Hopper, 1959.jpg" alt="Edward Hopper" />
+                        <div class="details d-flex flex-column gap-3">
+                            <h2> <span class="text-secondary">Edward Hopper</span></h2>
+                            <p>If I could say it in words, there would be no reason to paint.
+                                <br>
+                                <span class="text-primary">if you find any thing about artist click on blow button and
+                                    download PDF.</span>
+                            </p>
+                            <button class="btn btn-success text-center"><a href="./painters/eeward hopper.pdf"
+                                    download>View
+                                    More</a></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-3">
+                    <div class="card-toggle">
+                        <img src="./painters/img/frida.jpg" alt="Frida Kahlo" />
+                        <div class="details d-flex flex-column gap-3">
+                            <h5>Frida Kahlo</h5>
+                            <p>I never paint dreams or nightmares. I paint my own reality.
+                                <br>
+                                <span class="text-primary">if you find any thing about artist click on blow button and
+                                    download PDF.</span>
+                            </p>
+                            <button class="btn btn-success"><a href="./painters/frida khlo.pdf" download>View
+                                    More</a></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-3">
+                    <div class="card-toggle">
+                        <img src="./painters/img/pablo picasso's.jpg" alt="Pablo Picasso" />
+                        <div class="details d-flex flex-column gap-3">
+                            <h5>Pablo Picasso</h5>
+                            <p>Painting is just another way of keeping a diary.<br>
+                                <span class="text-primary">if you find any thing about artist click on blow button and
+                                    download PDF.</span>
+                            </p>
+                            <button class="btn btn-success"><a href="./painters/Introduction.pdf" download>View
+                                    More</a></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4 col-lg-4">
+                    <div class="card-toggle">
+                        <img src="./painters/img/leonardo.jpg" alt="Leonardo da Vinci" />
+                        <div class="details d-flex flex-column gap-3">
+                            <h5>Leonardo da Vinci</h5>
+                            <p>Painting is poetry that is seen rather than felt.<br>
+                                <span class="text-primary">if you find any thing about artist click on blow button and
+                                    download PDF.</span>
+                            </p>
+                            <button class="btn btn-success"><a href="./painters/leonardo.pdf" download=>View
+                                    More</a></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12  col-md-4 col-lg-4">
+                    <div class="card-toggle">
+                        <img src="./painters//img/vinicent van gogrh.jpg" alt="Vincent Van Gogh" />
+                        <div class="details d-flex flex-column gap-3">
+                            <h5>Vincent Van Gogh</h5>
+                            <p>I dream my painting and then I paint my dream.<br>
+                                <span class="text-primary">if you find any thing about artist click on blow button and
+                                    download PDF.</span>
+                            </p>
+                            <button class="btn btn-success"><a href="./painters/vinicent vanm gogh.pdf" download>View
+                                    More</a></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <!-- about -->
+    <h1 class=" fs-1 display-1 text-center" id="heading">ABOUT US</h1>
+
+    <section class="container" id="about">
+        <div class="about-content font-monospace"></div>
+        <div class="content-box">
+            <!-- Left text -->
+            <div class="text-content" id="slideText">
+                <h1 class="display-3 text-black" id="heading">OUR TEAM</h1>
+                <p class=" text-black">Her elegant style and captivating expression make her the perfect muse for high-fashion photography.
+                </p>
+                <button class="btn btn-custom"><a href="">visit oour shop</a></button>
+            </div>
+
+            <!-- Right single-image hover slider -->
+            <div id="hoverSlider" class="carousel slide thumb-slider" data-bs-ride="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-title="Grace"
+                        data-text="Her elegant style and captivating expression make her the perfect muse for high-fashion photography.">
+                        <img src="https://picsum.photos/id/1011/400/500" class="d-block w-100" alt="Face 1">
+                    </div>
+                    <div class="carousel-item" data-title="Ava"
+                        data-text="Ava’s bold look and mysterious eyes bring depth and energy to every shot.">
+                        <img src="https://picsum.photos/id/1012/400/500" class="d-block w-100" alt="Face 2">
+                    </div>
+                    <div class="carousel-item" data-title="Sophia"
+                        data-text="Sophia embodies confidence and modern beauty with effortless charisma.">
+                        <img src="https://picsum.photos/id/1013/400/500" class="d-block w-100" alt="Face 3">
+                    </div>
+                    <div class="carousel-item" data-title="Luna"
+                        data-text="Her calm yet fierce aura makes her a standout in editorial campaigns.">
+                        <img src="https://picsum.photos/id/1014/400/500" class="d-block w-100" alt="Face 4">
+                    </div>
+                    <div class="carousel-item" data-title="Maya"
+                        data-text="Maya’s delicate features reflect both innocence and strength, creating timeless portraits.">
+                        <img src="https://picsum.photos/id/1015/400/500" class="d-block w-100" alt="Face 5">
+                    </div>
+                    <div class="carousel-item" data-title="Isla"
+                        data-text="Her striking expressions and natural poses bring life and emotion to every frame.">
+                        <img src="https://picsum.photos/id/1016/400/500" class="d-block w-100" alt="Face 6">
+                    </div>
+                </div>
+
+                <!-- Dot Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#hoverSlider" data-bs-slide-to="5"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- rating -->
+    <section class="container-fluid  d-flex flex-row justify-content-around ratings">
+        
+
+                    
+                        <div class="mb-4">
+                            <div class="rating" data-target="240">0</div>
+                            <div class="state">location</div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="rating" data-target="1000">0</div>
+                            <div class="state">Artists</div>
+                        </div>
+                        <div class="mb-4">
+                            <div class="rating" data-target="15000">0</div>
+                            <div class="state">Unique Painting Events</div>
+                        </div>
+                    
+
+
+
+
+    </section>
+
+
+    <!-- what our customers says-->
+    <section>
+
+
+
+    </section>
+
+    <!-- contact -->
+    <section id="contact" class=" text-center container">
+        <div class="contact-img"><img
+                src="./main images/istockphoto-1329179237-612x612_contact_pg_main-removebg-preview (1).png" alt=""
+                class="img-fluid"></div>
+        <div class="container d-flex flex-column gap-2 align-items-center contact-container">
+
+            <h2 class="text-primary" id="heading">Contact Us</h2>
+            <p style="font-size: 20px;">Have questions? Reach out to us!</p>
+
+            <div class="d-flex flex-row gap-3">
+                <div class="info-item ">
+                    <h3>Email</h3>
+                    <p>girlsglitz@email.com</p>
+                </div>
+                <div class="info-item ">
+                    <h3>Phone</h3>
+                    <p>+1 (123) 456-7890</p>
+                </div>
+                <div class="info-item ">
+                    <h3>Address</h3>
+                    <p>123 Main St, City, State 12345</p>
+                </div>
+            </div>
+
+            <!-- Button to Open Modal -->
+            <button id="openModalBtn" class="btn btn-primary px-5 m-3 focus-ring">Get in Touch</button>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="d-flex flex-row justify-content-between align-items-center gap-3 my-2">
+                <h2 class="text-capitalize fw-bolder fs-5">Access Your Account</h2>
+                <span class=" close btn btn-danger px-2">&times;</span>
+
+            </div>
+
+            <!-- Tabs for Login and Sign Up -->
+            <div class="d-flex flex-row justify-content-around gap-3 mb-3">
+                <button class="btn btn-primary  form-control" onclick="showTab('login')">Login</button>
+                <button class="btn btn-outline-primary form-control" onclick="showTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login" class="tab-content active">
+                <form class="auth-form">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" name="email" required>
+
+                    <label for="loginPassword">Password:</label>
+                    <input type="password" id="loginPassword" name="password" required>
+
+                    <button type="submit" onclick="startAnimation()">Login</button>
+                </form>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div id="signup" class="tab-content ">
+                <form class="auth-form">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" name="name" required>
+
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" name="email" required>
+
+                    <label for="signupPassword">Password:</label>
+                    <input type="password" id="signupPassword" name="password" required>
+
+                    <label for="signupConfirmPassword">Confirm Password:</label>
+                    <input type="password" id="signupConfirmPassword" name="confirmPassword" required>
+
+                    <button type="submit" onclick="startAnimation()">Sign Up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <!-- Feedback Section Start -->
+    <div class="container-feedback m-5 p-5 h-100 rounded-2 cardshadowtop wow fadeInUp" data-wow-delay="0.1s"
+        id="feedbackpage">
+        <div class="row ">
+            <div class="col-md-6">
+                <img src="/main images/feedback_photo-removebg-preview.png" class="img-fliud h-100 w-100" alt=""
+                    class="rounded-4">
+            </div>
+            <div class="col-md-6 d-flex flex-column gap-2 ">
+                <h1 class="mt-5" id="heading">Give Feedback</h1>
+                <p class="feed-para ">
+                <h4>Dreamawaer-painting is always looking for ways to improve your experience. Please tell us what you
+                    think.
+                    Your feedback is the true color of our art journey. Every painting we create is inspired by
+                    emotions, nature, and imagination — and your words inspire us even more. Tell us how our artwork
+                    made you feel, what you loved, or what we can do better. Your thoughts help us paint with more
+                    passion and perfection every day. 💬🖌️
+                </h4>
+                </p>
+
+                <button class="btn btn-lg btn-primary" data-bs-target="#feedbackModal" data-bs-toggle="modal">
+                    Give Feedback
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!--feedback Modal Start -->
+    <div class="modal fade modal-fullscreen" id="feedbackModal" data-bs-backdrop="static">
+        <div class="modal-dialog modal-halfscreen">
+            <div class="modal-content ">
+                <div class="modal-header d-flex justify-content-between">
+                    <h2 class="modal-t fs-2 font-monospace">Give Feedback</h2>
+                    <button type="button" class=" btn btn-danger back-btn-modam font-impact btn-danger px-2 "
+                        data-bs-dismiss="modal" aria-label="Close">
+                        X
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="container  d-flex flex-column g-2">
+                            <h3>How was your experience?</h3>
+                            <div class="m-2">
+                                <textarea class="form-control" rows="2" placeholder="Comments"></textarea>
+                            </div>
+                            <h3>What was the primary reason for your visit today?</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="purchase" value="Make a purchase">
+                                        <label class="bordered border-primary form-check-label" for="purchase">Make
+                                            a purchase</label>
+                                    </div>
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="browse" value="Just browse">
+                                        <label class="bordered border-primary form-check-label" for="browse">Just
+                                            browse</label>
+                                    </div>
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="track-order" value="Track an existing order">
+                                        <label class="bordered border-primary form-check-label" for="track-order">Track
+                                            an existing
+                                            order</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="start-return" value="Start a return">
+                                        <label class="bordered border-primary form-check-label" for="start-return">Start
+                                            a return</label>
+                                    </div>
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="plan-visit" value="Plan a store visit">
+                                        <label class="bordered border-primary form-check-label" for="plan-visit">Plan a
+                                            store visit</label>
+                                    </div>
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="check-availability" value="Check product availability">
+                                        <label class="bordered border-primary form-check-label"
+                                            for="check-availability">Check product
+                                            availability</label>
+                                    </div>
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="reason" id="other" value="Other">
+                                        <label class="bordered border-primary form-check-label"
+                                            for="other">Other</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="mt-4">Were you able to complete your task?</h3>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="completion" id="yes" value="Yes">
+                                        <label class="bordered border-primary form-check-label" for="yes">Yes</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="completion" id="no" value="No">
+                                        <label class="bordered border-primary form-check-label" for="no">No</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="bordered border-primary form-check">
+                                        <input class="bordered border-primary form-check-input" type="radio"
+                                            name="completion" id="not-yet" value="I haven't yet">
+                                        <label class="bordered border-primary form-check-label" for="not-yet">I
+                                            haven't yet</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mt-4 ">
+                                <label for="additional-comments">Additional Comments:</label>
+                                <textarea class="form-control" id="additional-comments" rows="2"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary mt-4 mx-auto"
+                                onclick="alert('Thank you for your amazing feedback')" onclick="startAnimation()">Submit
+                                Feedback</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- footer -->
+    <footer>
+        <video autoplay muted loop playsinline class="footer"
+            src="/main images/120798-724673448_tiny footer ka liya.mp4">
+
+        </video>
+
+        <div class="container overlay text-white">
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="footer_nav_container ">
+
+                        <div class="container-fluid w-100 row col-md-12  footer   mx-auto rounded-3">
+                            <div class="d-flex ">
+
+                                <div class="link-container col-lg-3 col-6 ">
+
+                                    <h3><a href="#" class="nav-link text-warning">QUICK Access TOOL</a></h3>
+                                    <a href="#" class="nav-link text-white">HOME</a>
+                                    <a href="#" class="nav-link text-white">GALLERY</a>
+                                    <a href="#" class="nav-link text-white">PRODUCT</a>
+                                    <a href="#" class="nav-link text-white">ABOUT</a>
+                                    <a href="#" class="nav-link text-white">CONTACT</a>
+
+                                </div>
+                                <div class="link-container col-lg-3 col-6">
+
+                                    <h3><a href="#" class="nav-link text-warning">CATEGORIGES</a></h3>
+                                    <a href="#" class="nav-link text-white">Abstract Paintings</a>
+                                    <a href="#" class="nav-link text-white">Landscape PAINTINGS</a>
+                                    <a href="#" class="nav-link text-white">3D paintings</a>
+                                    <a href="#" class="nav-link text-white">Animals painting</a>
+                                    <a href="#" class="nav-link text-white">Historical painting</a>
+                                    <a href="#" class="nav-link text-white">Religious painting</a>
+
+                                </div>
+                                <div class="link-container col-lg-3 col-6">
+
+                                    <a href="#" class="nav-link text-white"></a>
+                                    <a href="#" class="nav-link text-white"></a>
+                                    <a href="#" class="nav-link text-white">Figrative painting</a>
+                                    <a href="#" class="nav-link text-white">Flower painting</a>
+                                    <a href="#" class="nav-link  text-white">Nature painting</a>
+                                    <a href="#" class="nav-link  text-white">Animated painting</a>
+                                    <a href="#" class="nav-link  text-white">Famous painting</a>
+
+                                </div>
+                                <div class="link-container col-lg-3 col-6" style="color: white;">
+                                    <h3> <a href="#" class="nav-link text-warning">Quick links</a></h3>
+                                    <a href="#" class="nav-link text-white">feed back</a>
+                                    <a href="#" class="nav-link text-white">categories</a>
+                                    <a href="#" class="nav-link text-white">famous Artist</a>
+                                    <a href="#" class="nav-link text-white">About customer </a>
+                                    <a href="#" class="nav-link text-white">rating</a>
+                                </div>
+
+                            </div>
+
+
+
+
+                            <div class="row mx-auto">
+
+
+                            </div>
+                            <br>
+                            <div class="  d-flex flex-row mx-auto">
+                                <div class="div1">
+                                    <div class="navfooter blue"><a href=""><i class="fa-brands fa-facebook "
+                                                style="color: white;"></i><span>facebook</span></a>
+                                    </div>
+                                    <div class="navfooter pink"><a href=""><i class="fa-brands fa-instagram "
+                                                style="color: white;"></i><span>instagram</span></a>
+                                    </div>
+                                    <div class="navfooter  red"> <a href=""><i class="fa-brands fa-youtube "
+                                                style="color:white;"></i><span>youtube</span></a>
+                                    </div>
+                                    <div class="navfooter green"> <a href=""><i class="fa-brands fa-whatsapp "
+                                                style="color:white;"></i><span>whatsapp</span></a>
+                                    </div>
+                                    <div class="navfooter blue"> <a href=""><i class="fa-brands fa-twitter "
+                                                style="color: white;"></i><span>Twitter</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row text-center mx-auto">
+
+
+                                <div class="cr">©2025 All Rights Reserverd. if you give us numbers we will be thannkful
+                                    to you <i class="fa fa-heart-o" aria-hidden="true"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </footer>
+
+
+    <!-- is div ko bilkul nai chona -->
+
+
+
+
+
+
+
+
+    <!--animation script link -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        AOS.init();
+    </script>
+
+    <!-- Font Awesome CDN for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <!-- bootstrape ka cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+    <!-- java ka link -->
+    <script src="./1.js"></script>
+    <script src="./2.js"></script>
+    <script src="./3.js"></script>
+
+
+</body>
+
+</html>
